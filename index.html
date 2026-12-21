@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeranoTV Streaming — Catálogo Oficial de Streaming, Combos e IPTV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#38bdf8',
+              violet: '#a855f7',
+              amber: '#f59e0b',
+              surface: '#0b0f19',
+              card: '#131a2a',
+              border: 'rgba(148, 163, 184, 0.16)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass-nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Top Announcement & Payment Bar -->
+  <div class="bg-gradient-to-r from-indigo-950 via-purple-950 to-slate-950 text-white border-b border-white/10 px-4 py-2 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Activación inmediata • Soporte WhatsApp: <strong class="text-sky-300">3506004889</strong></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="copyPaymentNumber('3203726775', 'Nequi')" class="px-2.5 py-1 rounded-md bg-fuchsia-600/30 hover:bg-fuchsia-600/50 border border-fuchsia-400/30 font-semibold transition flex items-center gap-1" title="Copiar número Nequi">
+          <span>Nequi:</span>
+          <span class="underline">3203726775</span>
+        </button>
+        <button type="button" onclick="copyPaymentNumber('3203726775', 'DaviPlata')" class="px-2.5 py-1 rounded-md bg-rose-600/30 hover:bg-rose-600/50 border border-rose-400/30 font-semibold transition flex items-center gap-1" title="Copiar número DaviPlata">
+          <span>DaviPlata:</span>
+          <span class="underline">3203726775</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 glass-nav bg-white/85 dark:bg-[#0b0f19]/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          src="127549_2.png"
+          alt="Logo VeranoTV Streaming"
+          class="h-12 w-12 rounded-xl object-contain bg-slate-950/60 p-0.5 ring-1 ring-white/15 shrink-0"
+          onerror="this.style.display='none'; document.getElementById('headerLogoFallback').classList.remove('hidden');"
+        />
+        <div id="headerLogoFallback" class="hidden h-12 w-12 rounded-xl bg-gradient-to-tr from-sky-500 via-purple-600 to-amber-400 flex items-center justify-center font-extrabold text-white text-lg shrink-0">
+          VT
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">
+            VeranoTV <span class="bg-gradient-to-r from-sky-400 via-purple-400 to-amber-300 bg-clip-text text-transparent">Streaming</span>
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Plataformas • Combos • VeranoTV IPTV</p>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="hidden md:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <input
+            id="searchInput"
+            type="text"
+            oninput="renderCatalog()"
+            placeholder="Buscar Netflix, Disney+, HBO Max, IPTV, Combo..."
+            class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="toggleTheme()"
+          class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition"
+          title="Cambiar tema claro/oscuro"
+        >
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openCart()"
+          class="relative px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-purple-600/20 flex items-center gap-2 transition"
+        >
+          <span>🛒</span>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="cartBadge" class="px-2 py-0.5 text-xs font-extrabold rounded-full bg-amber-400 text-slate-950">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative w-full">
+        <input
+          id="mobileSearchInput"
+          type="text"
+          oninput="syncSearchAndRender(this.value)"
+          placeholder="Buscar plataforma, combo o plan IPTV..."
+          class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
+        />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="max-w-7xl mx-auto px-4 pt-6">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white border border-white/10 p-6 sm:p-8 shadow-xl">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4 sm:gap-5">
+          <img
+            src="127549_2.png"
+            alt="VeranoTV Streaming Emblema"
+            class="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl object-contain bg-slate-950/70 p-1 ring-2 ring-amber-400/50 shadow-2xl shrink-0"
+            onerror="this.style.display='none'; document.getElementById('heroLogoFallback').classList.remove('hidden');"
+          />
+          <div id="heroLogoFallback" class="hidden h-20 w-20 sm:h-24 sm:w-24 rounded-2xl bg-gradient-to-tr from-sky-500 via-purple-600 to-amber-400 flex items-center justify-center font-black text-2xl shrink-0">
+            VT
+          </div>
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-2">
+              Catálogo Oficial VeranoTV
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+              Todo tu entretenimiento en un solo lugar
+            </h2>
+            <p class="text-sm text-slate-300 mt-1 max-w-xl">
+              Explora nuestras plataformas individuales, combos multiplataforma con detalle completo e IPTV VeranoTV de 1 a 5 pantallas.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col gap-2 w-full sm:w-auto shrink-0">
+          <a
+            href="https://wa.me/573506004889?text=Hola%20VeranoTV%2C%20quiero%20informaci%C3%B3n%20sobre%20su%20cat%C3%A1logo."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm text-center transition shadow-lg shadow-emerald-500/20"
+          >
+            💬 WhatsApp: 3506004889
+          </a>
+          <div class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 text-center">
+            Nequi / DaviPlata: <strong class="text-white">3203726775</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fixed Exclusive Filter Buttons -->
+  <section class="max-w-7xl mx-auto px-4 pt-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#131a2a] p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtros principales del catálogo">
+        <button
+          id="btn-Todos"
+          type="button"
+          onclick="selectCategory('Todos')"
+          class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition"
+        >
+          Todos
+        </button>
+        <button
+          id="btn-Plataforma"
+          type="button"
+          onclick="selectCategory('Plataforma')"
+          class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition"
+        >
+          Plataforma
+        </button>
+        <button
+          id="btn-Combos"
+          type="button"
+          onclick="selectCategory('Combos')"
+          class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition"
+        >
+          Combos
+        </button>
+        <button
+          id="btn-VeranoTV IPTV"
+          type="button"
+          onclick="selectCategory('VeranoTV IPTV')"
+          class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition"
+        >
+          VeranoTV IPTV
+        </button>
+      </div>
+
+      <div class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 px-2">
+        Mostrando <span id="resultCount" class="text-slate-900 dark:text-white font-extrabold">0</span> opciones
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-white dark:bg-[#131a2a] border border-slate-200 dark:border-slate-800">
+      <div class="text-4xl mb-3">🎬</div>
+      <h3 class="text-lg font-bold">No se encontraron productos</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Intenta con otra palabra o cambia de botón de filtro.</p>
+      <button
+        type="button"
+        onclick="resetFilters()"
+        class="mt-4 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold transition"
+      >
+        Ver todos los productos
+      </button>
+    </div>
+  </main>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-xs" onclick="closeCart()"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white dark:bg-[#131a2a] border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-2xl animate-pop">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold">Tu Pedido — VeranoTV</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Envío directo por WhatsApp al 3506004889</p>
+        </div>
+        <button type="button" onclick="closeCart()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-5 border-t border-slate-200 dark:border-slate-800 space-y-4 bg-slate-50/70 dark:bg-slate-900/60">
+        <div class="rounded-xl p-3 bg-purple-500/10 border border-purple-500/20 text-xs space-y-1">
+          <div class="font-bold text-purple-700 dark:text-purple-300">Datos de Pago Directo:</div>
+          <div>Nequi / DaviPlata: <strong class="select-all">3203726775</strong></div>
+          <div>Atención WhatsApp: <strong class="select-all">3506004889</strong></div>
+        </div>
+
+        <div class="flex items-center justify-between text-base font-extrabold">
+          <span>Total estimado:</span>
+          <span id="cartTotal" class="text-xl text-purple-600 dark:text-purple-400">$0</span>
+        </div>
+
+        <button
+          type="button"
+          onclick="checkoutWhatsApp()"
+          class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition"
+        >
+          Enviar pedido por WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-2xl border border-white/15">
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = '573506004889';
+    const PAYMENT_NUMBER = '3203726775';
+    const LOGO_IMG = '127549_2.png';
+
+    const CATALOG = [
+      // PLATAFORMA (Servicios y cuentas/pantallas individuales)
+      {
+        id: 'plat-netflix-1p',
+        group: 'Plataforma',
+        badge: 'Plataforma',
+        name: 'Netflix — 1 Pantalla (30 días)',
+        includes: ['Netflix UHD 4K', '1 Perfil / Pantalla'],
+        price: 12000,
+        accent: 'from-red-600 to-rose-900',
+        shortMark: 'N'
+      },
+      {
+        id: 'plat-disney-estandar',
+        group: 'Plataforma',
+        badge: 'Plataforma',
+        name: 'Disney+ Estándar — 1 Pantalla (30 días)',
+        includes: ['Disney+ Estándar', 'Películas y series'],
+        price: 10000,
+        accent: 'from-blue-600 to-indigo-900',
+        shortMark: 'D+'
+      },
+      {
+        id: 'plat-disney-premium',
+        group: 'Plataforma',
+        badge: 'Plataforma',
+        name: 'Disney+ Premium — 1 Pantalla (30 días)',
+        includes: ['Disney+ Premium', 'ESPN y contenido completo'],
+        price: 14000,
+        accent: 'from-indigo-600 to-violet-900',
+        shortMark: 'D+P'
+      },
+      {
+        id: 'plat-prime',
+        group: 'Plataforma',
+        badge: 'Plataforma',
+        name: 'Amazon Prime Video — 1 Pantalla (30 días)',
+        includes: ['Prime Video HD/4K', '1 Pantalla activa'],
+        price: 9000,
+        accent: 'from-sky-500 to-blue-900',
+        shortMark: 'PV'
+      },
+      {
+        id: 'plat-hbomax',
+        group: 'Plataforma',
+        badge: 'Plataforma',
+        name: 'HBO Max — 1 Pantalla (30 días)',
+        includes: ['HBO Max', 'Estrenos y series originales'],
+        price: 9000,
+        accent: 'from-purple-600 to-fuchsia-950',
+        shortMark: 'MAX'
+      },
+      {
+        id: 'plat-paramount',
+        group: 'Plataforma',
+        badge: 'Plataforma',
+        name: 'Paramount+ — 1 Pantalla (30 días)',
+        includes: ['Paramount+', '1 Pantalla individual'],
+        price: 8000,
+        accent: 'from-blue-700 to-slate-900',
+        shortMark: 'P+'
+      },
+      {
+        id: 'plat-crunchyroll',
+        group: 'Plataforma',
+        badge: 'Plataforma',
+        name: 'Crunchyroll Mega Fan — 1 Pantalla (30 días)',
+        includes: ['Crunchyroll', 'Anime sin anuncios'],
+        price: 8500,
+        accent: 'from-orange-500 to-amber-900',
+        shortMark: 'CR'
+      },
+      {
+        id: 'plat-vix',
+        group: 'Plataforma',
+        badge: 'Plataforma',
+        name: 'ViX Premium — 1 Pantalla (30 días)',
+        includes: ['ViX Premium', 'Novelas, deportes y películas'],
+        price: 8000,
+        accent: 'from-amber-500 to-orange-900',
+        shortMark: 'ViX'
+      },
+
+      // COMBOS (19 paquetes multiplataforma con detalle completo de plataformas incluidas)
+      {
+        id: 'combo-1',
+        group: 'Combos',
+        badge: 'Combo #1',
+        name: '1 combo 1 pantalla (30 días): Netflix + Disney+ Premium',
+        includes: ['Netflix', 'Disney+ Premium'],
+        price: 20000,
+        accent: 'from-purple-600 via-fuchsia-600 to-amber-500',
+        shortMark: 'C1'
+      },
+      {
+        id: 'combo-2',
+        group: 'Combos',
+        badge: 'Combo #2',
+        name: '2 combo 1 pantalla (30 días): Netflix + Amazon Prime Video',
+        includes: ['Netflix', 'Amazon Prime Video'],
+        price: 16000,
+        accent: 'from-sky-600 via-indigo-600 to-purple-700',
+        shortMark: 'C2'
+      },
+      {
+        id: 'combo-3',
+        group: 'Combos',
+        badge: 'Combo #3',
+        name: '3 combo 1 pantalla (30 días): Netflix + HBO Max',
+        includes: ['Netflix', 'HBO Max'],
+        price: 16000,
+        accent: 'from-fuchsia-600 via-purple-700 to-indigo-900',
+        shortMark: 'C3'
+      },
+      {
+        id: 'combo-4',
+        group: 'Combos',
+        badge: 'Combo #4',
+        name: '4 combo 1 pantalla (30 días): Netflix + Paramount+',
+        includes: ['Netflix', 'Paramount+'],
+        price: 16000,
+        accent: 'from-blue-600 via-indigo-700 to-purple-900',
+        shortMark: 'C4'
+      },
+      {
+        id: 'combo-5',
+        group: 'Combos',
+        badge: 'Combo #5',
+        name: '5 combo 1 pantalla (30 días): Netflix + Crunchyroll',
+        includes: ['Netflix', 'Crunchyroll'],
+        price: 16000,
+        accent: 'from-orange-500 via-rose-600 to-purple-800',
+        shortMark: 'C5'
+      },
+      {
+        id: 'combo-6',
+        group: 'Combos',
+        badge: 'Combo #6',
+        name: '6 combo 1 pantalla (30 días): Netflix + Disney+ Estándar',
+        includes: ['Netflix', 'Disney+ Estándar'],
+        price: 16000,
+        accent: 'from-indigo-600 via-blue-700 to-purple-900',
+        shortMark: 'C6'
+      },
+      {
+        id: 'combo-7',
+        group: 'Combos',
+        badge: 'Combo #7',
+        name: '7 combo 1 pantalla (30 días): Netflix + Disney+ Estándar + Amazon Prime Video',
+        includes: ['Netflix', 'Disney+ Estándar', 'Amazon Prime Video'],
+        price: 19000,
+        accent: 'from-violet-600 via-purple-700 to-indigo-950',
+        shortMark: 'C7'
+      },
+      {
+        id: 'combo-8',
+        group: 'Combos',
+        badge: 'Combo #8',
+        name: '8 combo 1 pantalla (30 días): Netflix + Disney+ Premium + Amazon Prime Video',
+        includes: ['Netflix', 'Disney+ Premium', 'Amazon Prime Video'],
+        price: 25000,
+        accent: 'from-amber-500 via-purple-700 to-indigo-950',
+        shortMark: 'C8'
+      },
+      {
+        id: 'combo-9',
+        group: 'Combos',
+        badge: 'Combo #9',
+        name: '9 combo 1 pantalla (30 días): Netflix + Disney+ Estándar + HBO Max',
+        includes: ['Netflix', 'Disney+ Estándar', 'HBO Max'],
+        price: 19000,
+        accent: 'from-purple-600 via-indigo-700 to-slate-900',
+        shortMark: 'C9'
+      },
+      {
+        id: 'combo-10',
+        group: 'Combos',
+        badge: 'Combo #10',
+        name: '10 combo 1 pantalla (30 días): Netflix + Amazon Prime Video + HBO Max',
+        includes: ['Netflix', 'Amazon Prime Video', 'HBO Max'],
+        price: 19000,
+        accent: 'from-sky-600 via-purple-700 to-fuchsia-900',
+        shortMark: 'C10'
+      },
+      {
+        id: 'combo-11',
+        group: 'Combos',
+        badge: 'Combo #11',
+        name: '11 combo 1 pantalla (30 días): Netflix + ViX Premium + Crunchyroll',
+        includes: ['Netflix', 'ViX Premium', 'Crunchyroll'],
+        price: 19000,
+        accent: 'from-amber-500 via-orange-600 to-purple-900',
+        shortMark: 'C11'
+      },
+      {
+        id: 'combo-12',
+        group: 'Combos',
+        badge: 'Combo #12',
+        name: '12 combo 1 pantalla (30 días): Netflix + Disney+ Estándar + Amazon Prime Video + HBO Max',
+        includes: ['Netflix', 'Disney+ Estándar', 'Amazon Prime Video', 'HBO Max'],
+        price: 23000,
+        accent: 'from-fuchsia-600 via-purple-700 to-sky-800',
+        shortMark: 'C12'
+      },
+      {
+        id: 'combo-13',
+        group: 'Combos',
+        badge: 'Combo #13',
+        name: '13 combo 1 pantalla (30 días): Netflix + Disney+ Premium + Amazon Prime Video + HBO Max',
+        includes: ['Netflix', 'Disney+ Premium', 'Amazon Prime Video', 'HBO Max'],
+        price: 30000,
+        accent: 'from-amber-400 via-fuchsia-600 to-indigo-900',
+        shortMark: 'C13'
+      },
+      {
+        id: 'combo-14',
+        group: 'Combos',
+        badge: 'Combo #14',
+        name: '14 combo 1 pantalla (30 días): Disney+ Estándar + Amazon Prime Video',
+        includes: ['Disney+ Estándar', 'Amazon Prime Video'],
+        price: 9000,
+        accent: 'from-blue-600 via-sky-600 to-indigo-900',
+        shortMark: 'C14'
+      },
+      {
+        id: 'combo-15',
+        group: 'Combos',
+        badge: 'Combo #15',
+        name: '15 combo 1 pantalla (30 días): Disney+ Estándar + HBO Max',
+        includes: ['Disney+ Estándar', 'HBO Max'],
+        price: 9000,
+        accent: 'from-indigo-600 via-purple-700 to-fuchsia-900',
+        shortMark: 'C15'
+      },
+      {
+        id: 'combo-16',
+        group: 'Combos',
+        badge: 'Combo #16',
+        name: '16 combo 1 pantalla (30 días): Disney+ Premium + Amazon Prime Video',
+        includes: ['Disney+ Premium', 'Amazon Prime Video'],
+        price: 14000,
+        accent: 'from-violet-600 via-sky-600 to-indigo-950',
+        shortMark: 'C16'
+      },
+      {
+        id: 'combo-17',
+        group: 'Combos',
+        badge: 'Combo #17',
+        name: '17 combo 1 pantalla (30 días): HBO Max + Disney+ Premium',
+        includes: ['HBO Max', 'Disney+ Premium'],
+        price: 14000,
+        accent: 'from-purple-600 via-fuchsia-600 to-indigo-950',
+        shortMark: 'C17'
+      },
+      {
+        id: 'combo-18',
+        group: 'Combos',
+        badge: 'Combo #18',
+        name: '18 combo 1 pantalla (30 días): Netflix + ViX Premium',
+        includes: ['Netflix', 'ViX Premium'],
+        price: 14000,
+        accent: 'from-rose-600 via-amber-500 to-purple-900',
+        shortMark: 'C18'
+      },
+      {
+        id: 'combo-19',
+        group: 'Combos',
+        badge: 'Combo #19',
+        name: '19 combo 1 pantalla (30 días): HBO Max + Amazon Prime Video',
+        includes: ['HBO Max', 'Amazon Prime Video'],
+        price: 9000,
+        accent: 'from-purple-700 via-sky-600 to-slate-900',
+        shortMark: 'C19'
+      },
+
+      // VERANOTV IPTV (17 planes oficiales de 1 a 5 pantallas)
+      {
+        id: 'iptv-1p-30d',
+        group: 'VeranoTV IPTV',
+        badge: '1 Pantalla IPTV',
+        name: '1 pantalla de IPTV VeranoTV — 30 días',
+        includes: ['Canales en vivo + Películas y series', '1 Dispositivo'],
+        price: 12000,
+        accent: 'from-amber-500 via-yellow-600 to-slate-900',
+        shortMark: '1P'
+      },
+      {
+        id: 'iptv-1p-3m',
+        group: 'VeranoTV IPTV',
+        badge: '1 Pantalla IPTV',
+        name: '1 pantalla de IPTV VeranoTV — 3 meses',
+        includes: ['Canales en vivo + Películas y series', '1 Dispositivo • 3 meses'],
+        price: 27000,
+        accent: 'from-amber-500 via-yellow-600 to-slate-900',
+        shortMark: '1P'
+      },
+      {
+        id: 'iptv-1p-6m',
+        group: 'VeranoTV IPTV',
+        badge: '1 Pantalla IPTV',
+        name: '1 pantalla de IPTV VeranoTV — 6 meses',
+        includes: ['Canales en vivo + Películas y series', '1 Dispositivo • 6 meses'],
+        price: 50000,
+        accent: 'from-amber-500 via-yellow-600 to-slate-900',
+        shortMark: '1P'
+      },
+      {
+        id: 'iptv-1p-1a',
+        group: 'VeranoTV IPTV',
+        badge: '1 Pantalla IPTV',
+        name: '1 pantalla de IPTV VeranoTV — 1 año',
+        includes: ['Canales en vivo + Películas y series', '1 Dispositivo • 12 meses'],
+        price: 85000,
+        accent: 'from-amber-500 via-yellow-600 to-slate-900',
+        shortMark: '1P'
+      },
+      {
+        id: 'iptv-2p-1m',
+        group: 'VeranoTV IPTV',
+        badge: '2 Pantallas IPTV',
+        name: '2 pantallas de VeranoTV IPTV — 1 mes',
+        includes: ['Canales en vivo + VOD', '2 Dispositivos simultáneos'],
+        price: 15000,
+        accent: 'from-yellow-500 via-amber-600 to-slate-900',
+        shortMark: '2P'
+      },
+      {
+        id: 'iptv-2p-3m',
+        group: 'VeranoTV IPTV',
+        badge: '2 Pantallas IPTV',
+        name: '2 pantallas de VeranoTV IPTV — 3 meses',
+        includes: ['Canales en vivo + VOD', '2 Dispositivos • 3 meses'],
+        price: 35000,
+        accent: 'from-yellow-500 via-amber-600 to-slate-900',
+        shortMark: '2P'
+      },
+      {
+        id: 'iptv-2p-6m',
+        group: 'VeranoTV IPTV',
+        badge: '2 Pantallas IPTV',
+        name: '2 pantallas de VeranoTV IPTV — 6 meses',
+        includes: ['Canales en vivo + VOD', '2 Dispositivos • 6 meses'],
+        price: 75000,
+        accent: 'from-yellow-500 via-amber-600 to-slate-900',
+        shortMark: '2P'
+      },
+      {
+        id: 'iptv-2p-1a',
+        group: 'VeranoTV IPTV',
+        badge: '2 Pantallas IPTV',
+        name: '2 pantallas de VeranoTV IPTV — 1 año',
+        includes: ['Canales en vivo + VOD', '2 Dispositivos • 12 meses'],
+        price: 135000,
+        accent: 'from-yellow-500 via-amber-600 to-slate-900',
+        shortMark: '2P'
+      },
+      {
+        id: 'iptv-3p-1m',
+        group: 'VeranoTV IPTV',
+        badge: '3 Pantallas IPTV',
+        name: '3 pantallas de VeranoTV IPTV — 1 mes',
+        includes: ['Canales en vivo + VOD', '3 Dispositivos simultáneos'],
+        price: 20000,
+        accent: 'from-amber-400 via-orange-600 to-slate-900',
+        shortMark: '3P'
+      },
+      {
+        id: 'iptv-3p-3m',
+        group: 'VeranoTV IPTV',
+        badge: '3 Pantallas IPTV',
+        name: '3 pantallas de VeranoTV IPTV — 3 meses',
+        includes: ['Canales en vivo + VOD', '3 Dispositivos • 3 meses'],
+        price: 49000,
+        accent: 'from-amber-400 via-orange-600 to-slate-900',
+        shortMark: '3P'
+      },
+      {
+        id: 'iptv-3p-6m',
+        group: 'VeranoTV IPTV',
+        badge: '3 Pantallas IPTV',
+        name: '3 pantallas de VeranoTV IPTV — 6 meses',
+        includes: ['Canales en vivo + VOD', '3 Dispositivos • 6 meses'],
+        price: 110000,
+        accent: 'from-amber-400 via-orange-600 to-slate-900',
+        shortMark: '3P'
+      },
+      {
+        id: 'iptv-3p-1a',
+        group: 'VeranoTV IPTV',
+        badge: '3 Pantallas IPTV',
+        name: '3 pantallas de VeranoTV IPTV — 1 año',
+        includes: ['Canales en vivo + VOD', '3 Dispositivos • 12 meses'],
+        price: 195000,
+        accent: 'from-amber-400 via-orange-600 to-slate-900',
+        shortMark: '3P'
+      },
+      {
+        id: 'iptv-4p-1m',
+        group: 'VeranoTV IPTV',
+        badge: '4 Pantallas IPTV',
+        name: '4 pantallas de VeranoTV IPTV — 1 mes',
+        includes: ['Canales en vivo + VOD', '4 Dispositivos simultáneos'],
+        price: 28000,
+        accent: 'from-orange-500 via-amber-600 to-slate-900',
+        shortMark: '4P'
+      },
+      {
+        id: 'iptv-4p-3m',
+        group: 'VeranoTV IPTV',
+        badge: '4 Pantallas IPTV',
+        name: '4 pantallas de VeranoTV IPTV — 3 meses',
+        includes: ['Canales en vivo + VOD', '4 Dispositivos • 3 meses'],
+        price: 60000,
+        accent: 'from-orange-500 via-amber-600 to-slate-900',
+        shortMark: '4P'
+      },
+      {
+        id: 'iptv-4p-6m',
+        group: 'VeranoTV IPTV',
+        badge: '4 Pantallas IPTV',
+        name: '4 pantallas de VeranoTV IPTV — 6 meses',
+        includes: ['Canales en vivo + VOD', '4 Dispositivos • 6 meses'],
+        price: 120000,
+        accent: 'from-orange-500 via-amber-600 to-slate-900',
+        shortMark: '4P'
+      },
+      {
+        id: 'iptv-4p-1a',
+        group: 'VeranoTV IPTV',
+        badge: '4 Pantallas IPTV',
+        name: '4 pantallas de VeranoTV IPTV — 1 año',
+        includes: ['Canales en vivo + VOD', '4 Dispositivos • 12 meses'],
+        price: 210000,
+        accent: 'from-orange-500 via-amber-600 to-slate-900',
+        shortMark: '4P'
+      },
+      {
+        id: 'iptv-5p-1m',
+        group: 'VeranoTV IPTV',
+        badge: '5 Pantallas IPTV',
+        name: '5 pantallas de VeranoTV IPTV — 1 mes',
+        includes: ['Canales en vivo + VOD', '5 Dispositivos simultáneos'],
+        price: 30000,
+        accent: 'from-yellow-400 via-amber-600 to-slate-900',
+        shortMark: '5P'
+      }
+    ];
+
+    let activeCategory = 'Todos';
+    let cart = [];
+
+    function formatCOP(amount) {
+      return new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: 'COP',
+        maximumFractionDigits: 0
+      }).format(amount);
+    }
+
+    function matchesSelectedCategory(item) {
+      if (activeCategory === 'Todos') {
+        return true;
+      }
+      return item.group === activeCategory;
+    }
+
+    function selectCategory(category) {
+      activeCategory = category;
+      updateFilterButtons();
+      renderCatalog();
+    }
+
+    function updateFilterButtons() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        const isSelected = btn.id === `btn-${activeCategory}`;
+        if (isSelected) {
+          btn.className = 'filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-600/25';
+        } else {
+          btn.className = 'filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800';
+        }
+      });
+    }
+
+    function syncSearchAndRender(value) {
+      const desktopInput = document.getElementById('searchInput');
+      const mobileInput = document.getElementById('mobileSearchInput');
+      if (desktopInput && desktopInput.value !== value) desktopInput.value = value;
+      if (mobileInput && mobileInput.value !== value) mobileInput.value = value;
+      renderCatalog();
+    }
+
+    function getSearchTerm() {
+      const desktopVal = document.getElementById('searchInput')?.value || '';
+      const mobileVal = document.getElementById('mobileSearchInput')?.value || '';
+      return (desktopVal || mobileVal).trim().toLowerCase();
+    }
+
+    function resetFilters() {
+      activeCategory = 'Todos';
+      const desktopInput = document.getElementById('searchInput');
+      const mobileInput = document.getElementById('mobileSearchInput');
+      if (desktopInput) desktopInput.value = '';
+      if (mobileInput) mobileInput.value = '';
+      updateFilterButtons();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const resultCount = document.getElementById('resultCount');
+      const term = getSearchTerm();
+
+      const filtered = CATALOG.filter(item => {
+        if (!matchesSelectedCategory(item)) return false;
+        if (!term) return true;
+        const haystack = [
+          item.name,
+          item.group,
+          item.badge,
+          ...(item.includes || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(term);
+      });
+
+      resultCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        const includesBadges = (item.includes || [])
+          .map(platform => `
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
+              ${platform}
+            </span>
+          `)
+          .join('');
+
+        return `
+          <article class="group rounded-2xl bg-white dark:bg-[#131a2a] border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl hover:shadow-purple-950/20">
+            <div>
+              <!-- Card Artwork Header -->
+              <div class="relative h-36 bg-gradient-to-br ${item.accent} p-4 flex items-center justify-between overflow-hidden">
+                <div class="flex items-center gap-3 z-10">
+                  <img
+                    src="${LOGO_IMG}"
+                    alt="VeranoTV"
+                    class="h-14 w-14 rounded-xl object-contain bg-slate-950/65 p-0.5 ring-1 ring-white/25 shrink-0"
+                    onerror="this.style.display='none';"
+                  />
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-950/65 text-white text-xs font-extrabold tracking-wide backdrop-blur-xs">
+                    ${item.badge}
+                  </span>
+                </div>
+                <span class="text-2xl font-black text-white/25 select-none">${item.shortMark}</span>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-4 space-y-3">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                  ${item.group}
+                </div>
+
+                <!-- Full Title Without Truncation -->
+                <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-slate-900 dark:text-white break-words">
+                  ${item.name}
+                </h3>
+
+                <!-- Explicit Included Platforms / Features -->
+                <div class="pt-1">
+                  <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-1.5">
+                    Incluye:
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${includesBadges}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="p-4 pt-2 flex items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800/80">
+              <div>
+                <div class="text-[11px] text-slate-400">Precio</div>
+                <div class="text-lg font-extrabold text-slate-900 dark:text-white">
+                  ${formatCOP(item.price)}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="addToCart('${item.id}')"
+                class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-purple-600 dark:hover:bg-amber-300 hover:text-white dark:hover:text-slate-950 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shrink-0"
+              >
+                <span>🛒</span>
+                <span>Añadir</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addToCart(productId) {
+      const product = CATALOG.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(entry => entry.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`Añadido: ${product.name}`);
+    }
+
+    function changeQty(productId, delta) {
+      const idx = cart.findIndex(entry => entry.id === productId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeItem(productId) {
+      cart = cart.filter(entry => entry.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      const itemsContainer = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = formatCOP(totalAmount);
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-12 text-slate-400">
+            <div class="text-3xl mb-2">🛍️</div>
+            <p class="text-sm font-semibold">Tu carrito está vacío</p>
+            <p class="text-xs mt-1">Selecciona una plataforma, combo o plan IPTV para comenzar.</p>
+          </div>
+        `;
+        return;
+      }
+
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase text-purple-500">${item.group}</span>
+              <h4 class="text-sm font-bold leading-snug">${item.name}</h4>
+            </div>
+            <button type="button" onclick="removeItem('${item.id}')" class="text-xs text-rose-500 hover:underline font-semibold">Quitar</button>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-800 font-bold text-sm">−</button>
+              <span class="text-sm font-extrabold w-5 text-center">${item.qty}</span>
+              <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-800 font-bold text-sm">+</button>
+            </div>
+            <div class="text-sm font-extrabold">${formatCOP(item.price * item.qty)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() {
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast('Tu carrito está vacío');
+        return;
+      }
+
+      const lines = cart.map(item =>
+        `• ${item.qty}x ${item.name} (${formatCOP(item.price * item.qty)})`
+      );
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const message = [
+        'Hola *VeranoTV Streaming*, quiero realizar el siguiente pedido:',
+        '',
+        ...lines,
+        '',
+        `*Total:* ${formatCOP(total)}`,
+        `*Pago Nequi / DaviPlata:* ${PAYMENT_NUMBER}`
+      ].join('
+');
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyPaymentNumber(number, method) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(number).catch(() => {});
+      }
+      showToast(`${method} copiado: ${number}`);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      html.classList.toggle('dark');
+      icon.textContent = html.classList.contains('dark') ? '☀️' : '🌙';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // Initial render
+    updateFilterButtons();
+    renderCatalog();
+    updateCartUI();
+  </script>
+</body>
+</html>
