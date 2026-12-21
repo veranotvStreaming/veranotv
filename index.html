@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeranoTV — Panel de Gestión Dinámico</title>
+  <style>
+    :root {
+      --bg-app: #090714;
+      --bg-panel: #120e26;
+      --bg-card: #191433;
+      --bg-input: #141029;
+      --border-subtle: rgba(168, 85, 247, 0.22);
+      --border-active: #9333ea;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --purple: #7c3aed;
+      --purple-bright: #9333ea;
+      --green: #10b981;
+      --green-dark: #059669;
+      --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --rose: #f43f5e;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #1f1447 0%, var(--bg-app) 62%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      color: #a855f7;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .brand-desc {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin-top: 6px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-active);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #7e22ce, #6b21a8);
+      border-color: #c084fc;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(126, 34, 206, 0.35);
+    }
+
+    .tab-btn.full-span {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+      padding-left: 16px;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .badge-plus {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(147, 51, 234, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      color: #e9d5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .section-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .activation-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .toggle-pill {
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 10px 8px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .toggle-pill .status-dot {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text-muted);
+    }
+
+    .toggle-pill.is-on[data-kind="whatsapp"] {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: rgba(16, 185, 129, 0.14);
+      color: #ecfdf5;
+    }
+
+    .toggle-pill.is-on[data-kind="whatsapp"] .status-dot {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .toggle-pill.is-on[data-kind="logo"] {
+      border-color: rgba(6, 182, 212, 0.65);
+      background: rgba(6, 182, 212, 0.14);
+      color: #ecfeff;
+    }
+
+    .toggle-pill.is-on[data-kind="logo"] .status-dot {
+      background: var(--cyan);
+      color: #083344;
+    }
+
+    .toggle-pill.is-on[data-kind="catalog"] {
+      border-color: rgba(168, 85, 247, 0.75);
+      background: rgba(168, 85, 247, 0.16);
+      color: #faf5ff;
+    }
+
+    .toggle-pill.is-on[data-kind="catalog"] .status-dot {
+      background: var(--purple-bright);
+      color: #fff;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input-control:focus,
+    .select-control:focus,
+    .textarea-control:focus {
+      border-color: var(--border-active);
+      box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.22);
+    }
+
+    .money-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .money-prefix {
+      position: absolute;
+      left: 14px;
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 0.98rem;
+      pointer-events: none;
+    }
+
+    .money-input {
+      padding-left: 32px !important;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .media-row {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 10px;
+    }
+
+    .btn-upload {
+      background: #142238;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-add-logo {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .dynamic-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px dashed rgba(168, 85, 247, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .variant-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-icon-danger {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wa-number-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip-active-wa {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      cursor: pointer;
+    }
+
+    .chip-active-wa.selected {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .preview-card {
+      background: #0e0b1f;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preview-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.25);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .preview-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    .includes-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .inc-chip {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+    }
+
+    .catalog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .catalog-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .catalog-item.hidden-item {
+      opacity: 0.55;
+      border-style: dashed;
+    }
+
+    .submit-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 420px) {
+      .activation-bar {
+        grid-template-columns: 1fr;
+      }
+      .variant-row {
+        grid-template-columns: 1fr 1fr auto;
+      }
+      .media-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Encabezado principal -->
+    <header class="top-bar">
+      <div>
+        <div class="brand-title">
+          <span>🔒</span>
+          <span>Panel de Gestión</span>
+        </div>
+        <div class="brand-sub">VeranoTV</div>
+        <p class="brand-desc">
+          Crea productos, activa WhatsApp, logos y visibilidad en catálogo con formato de punto de mil automático.
+        </p>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn" id="btnLock">🔒 Bloquear</button>
+        <button type="button" class="btn btn-ghost-icon" id="btnClose" title="Reiniciar borrador">✕</button>
+      </div>
+    </header>
+
+    <!-- Navegación de pestañas -->
+    <nav class="tabs-grid" aria-label="Secciones del panel">
+      <button type="button" class="tab-btn active" data-tab="productos">📦 Productos / Crear</button>
+      <button type="button" class="tab-btn" data-tab="cuentas">🔑 Cuentas (<span id="accountsCount">1</span>)</button>
+      <button type="button" class="tab-btn full-span" data-tab="logos">🖼️ Logos Plataformas & WhatsApp</button>
+    </nav>
+
+    <!-- TAB 1: PRODUCTOS / CREAR -->
+    <main id="tab-productos" class="section-card">
+      <div class="section-header">
+        <div class="section-left">
+          <div class="badge-plus">+</div>
+          <div>
+            <div class="section-title">Crear Nuevo Producto</div>
+            <div class="section-subtitle">Completa los datos, activa canales y previsualiza en vivo</div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="btnToggleForm">Ocultar formulario</button>
+      </div>
+
+      <!-- Botones rápidos de activación: WhatsApp, Logos, Catálogo -->
+      <div class="activation-bar">
+        <button type="button" class="toggle-pill is-on" id="toggleWhatsapp" data-kind="whatsapp">
+          <span>💬 WhatsApp</span>
+          <span class="status-dot" id="waStatusLabel">ACTIVO</span>
+        </button>
+        <button type="button" class="toggle-pill is-on" id="toggleLogo" data-kind="logo">
+          <span>🖼️ Logo / Imagen</span>
+          <span class="status-dot" id="logoStatusLabel">ACTIVO</span>
+        </button>
+        <button type="button" class="toggle-pill is-on" id="toggleCatalog" data-kind="catalog">
+          <span>🛍️ En Catálogo</span>
+          <span class="status-dot" id="catalogStatusLabel">VISIBLE</span>
+        </button>
+      </div>
+
+      <form id="productForm" class="section-card" style="padding: 14px; background: rgba(14, 11, 31, 0.55);" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="prodName">
+            <span>Nombre del producto *</span>
+            <span class="field-hint">Dinámico en vivo</span>
+          </label>
+          <input
+            id="prodName"
+            type="text"
+            class="input-control"
+            placeholder="Ej: Netflix 4K — 1 Pantalla (30 días)"
+            value="Netflix 4 pantallas"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="prodCategory">Categoría</label>
+          <select id="prodCategory" class="select-control">
+            <option value="Plataforma" selected>Plataforma</option>
+            <option value="Combo Streaming">Combo Streaming</option>
+            <option value="IPTV / TV Box">IPTV / TV Box</option>
+            <option value="Cuenta Completa">Cuenta Completa</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="prodPrice">
+            <span>Precio base (COP) *</span>
+            <span class="field-hint">Punto de mil automático</span>
+          </label>
+          <div class="money-wrap">
+            <span class="money-prefix">$</span>
+            <input
+              id="prodPrice"
+              type="text"
+              inputmode="numeric"
+              class="input-control money-input thousands-input"
+              value="15.000"
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="prodBadge">Etiqueta superior (opcional)</label>
+          <input
+            id="prodBadge"
+            type="text"
+            class="input-control"
+            placeholder="Ej: Nuevo / Combo #27"
+            value="Más vendido"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="prodIncludes">
+            <span>Incluye (separado por comas)</span>
+            <span class="field-hint">Genera etiquetas</span>
+          </label>
+          <input
+            id="prodIncludes"
+            type="text"
+            class="input-control"
+            placeholder="Ej: Netflix, 1 Pantalla, 30 días"
+            value="Ultra HD 4K, Perfil PIN, Renovación rápida"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            <span>Imagen / Logo</span>
+            <span class="field-hint">Sube archivo o usa logo guardado</span>
+          </label>
+          <div class="media-row">
+            <button type="button" class="btn-upload" id="btnUploadLogo">🖼️ Subir logo</button>
+            <button type="button" class="btn-add-logo" id="btnAddLogoPreset">+ Agregar</button>
+          </div>
+          <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
+        </div>
+
+        <!-- Variantes / Plazos dinámicos con punto de mil -->
+        <div class="dynamic-box">
+          <div class="section-header">
+            <div>
+              <div class="field-label">Variantes / Plazos y su precio ($)</div>
+              <div class="field-hint">Agrega o elimina plazos (30, 60, 90, 180 o 365 días)</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnAddVariant">+ Plazo</button>
+          </div>
+          <div id="variantsContainer" class="flex flex-col gap-2" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- Selector de WhatsApp de venta activo -->
+        <div class="dynamic-box">
+          <div class="section-header">
+            <div class="field-label">Número de WhatsApp para pedidos</div>
+            <span class="field-hint" id="activeWaDisplay">+57 310 000 0000</span>
+          </div>
+          <div id="waSelectorList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- Vista previa en tiempo real -->
+        <div class="preview-card">
+          <div class="preview-top">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="preview-logo" id="previewLogoBox">N</div>
+              <div>
+                <div id="previewCategory" style="font-size:0.72rem; text-transform:uppercase; color:#a855f7; font-weight:800;">PLATAFORMA</div>
+                <div id="previewName" style="font-size:1rem; font-weight:800;">Netflix 4 pantallas</div>
+              </div>
+            </div>
+            <span class="tag-pill" id="previewBadge">Más vendido</span>
+          </div>
+
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;">
+            <div id="previewPrice" style="font-size:1.25rem; font-weight:900; color:#fbbf24;">$ 15.000 COP</div>
+            <div id="previewCatalogFlag" style="font-size:0.76rem; font-weight:700; color:#34d399;">● Sale en catálogo</div>
+          </div>
+
+          <div class="includes-chips" id="previewIncludesChips"></div>
+          <div id="previewVariantsSummary" style="font-size:0.78rem; color:#94a3b8;"></div>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="btn btn-success" style="padding:12px;">💾 Guardar en Catálogo</button>
+          <button type="button" class="btn" id="btnResetForm">Limpiar</button>
+        </div>
+      </form>
+
+      <!-- Lista de productos en catálogo -->
+      <div class="field-group">
+        <div class="field-label">
+          <span>Productos en catálogo (<span id="catalogCount">2</span>)</span>
+          <span class="field-hint">Activa o desactiva su visibilidad</span>
+        </div>
+        <div id="catalogList" class="catalog-list"></div>
+      </div>
+    </main>
+
+    <!-- TAB 2: CUENTAS -->
+    <section id="tab-cuentas" class="section-card hidden">
+      <div class="section-title">🔑 Gestión de Cuentas & Costos</div>
+      <p class="section-subtitle">Registra cuentas maestras y montos con formato de punto de mil.</p>
+
+      <form id="accountForm" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="field-group">
+          <label class="field-label" for="accPlatform">Plataforma / Proveedor</label>
+          <input id="accPlatform" type="text" class="input-control" placeholder="Ej: Disney+ Premium / Proveedor Central" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="accCost">Costo de cuenta (COP)</label>
+          <div class="money-wrap">
+            <span class="money-prefix">$</span>
+            <input id="accCost" type="text" inputmode="numeric" class="input-control money-input thousands-input" value="42.000" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Agregar cuenta</button>
+      </form>
+
+      <div id="accountsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </section>
+
+    <!-- TAB 3: LOGOS PLATAFORMAS & WHATSAPP -->
+    <section id="tab-logos" class="section-card hidden">
+      <div class="section-title">🖼️ Activación de WhatsApp y Logos</div>
+      <p class="section-subtitle">Activa o desactiva números de WhatsApp y logos disponibles para tus productos.</p>
+
+      <div class="dynamic-box">
+        <div class="field-label">Números de WhatsApp</div>
+        <div style="display:flex; gap:8px;">
+          <input id="newWaInput" type="text" class="input-control" placeholder="Ej: +57 315 234 5678" />
+          <button type="button" class="btn btn-success" id="btnAddWa">+ Añadir</button>
+        </div>
+        <div id="waManagerList" style="display:flex; flex-direction:column; gap:8px; margin-top:6px;"></div>
+      </div>
+
+      <div class="dynamic-box">
+        <div class="field-label">Logos rápidos de plataformas</div>
+        <div id="logosPresetList" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">Listo</div>
+
+  <script>
+    // Formateador de punto de mil (ej: 15000 -> 15.000)
+    function formatThousands(value) {
+      const digits = String(value ?? "").replace(/\D/g, "");
+      if (!digits) return "";
+      return Number(digits).toLocaleString("es-CO");
+    }
+
+    function parseThousands(formatted) {
+      const digits = String(formatted ?? "").replace(/\D/g, "");
+      return digits ? Number(digits) : 0;
+    }
+
+    function attachThousandsListeners(root = document) {
+      root.querySelectorAll(".thousands-input").forEach((input) => {
+        if (input.dataset.boundThousands) return;
+        input.dataset.boundThousands = "1";
+        input.value = formatThousands(input.value);
+        input.addEventListener("input", () => {
+          const cursorAtEnd = input.selectionStart === input.value.length;
+          input.value = formatThousands(input.value);
+          if (cursorAtEnd) {
+            input.setSelectionRange(input.value.length, input.value.length);
+          }
+          renderPreview();
+        });
+      });
+    }
+
+    const state = {
+      activeTab: "productos",
+      formVisible: true,
+      locked: false,
+      flags: {
+        whatsapp: true,
+        logo: true,
+        catalog: true
+      },
+      logoDataUrl: "",
+      logoPresetText: "N",
+      variants: [
+        { id: 1, label: "30 días", price: 15000 },
+        { id: 2, label: "60 días", price: 28000 }
+      ],
+      whatsappNumbers: [
+        { id: 1, phone: "+57 310 456 7890", label: "Ventas Principal", active: true },
+        { id: 2, phone: "+57 320 987 6543", label: "Soporte & Renovaciones", active: true }
+      ],
+      selectedWaId: 1,
+      presets: ["Netflix", "Disney+", "HBO Max", "Prime Video", "Paramount+", "Crunchyroll"],
+      products: [
+        {
+          id: 101,
+          name: "Netflix 4 pantallas",
+          category: "Plataforma",
+          price: 15000,
+          badge: "Más vendido",
+          includes: ["Ultra HD 4K", "Perfil PIN", "Renovación rápida"],
+          inCatalog: true,
+          whatsappEnabled: true,
+          logoEnabled: true,
+          logoText: "N",
+          logoUrl: "",
+          variants: [{ label: "30 días", price: 15000 }]
+        },
+        {
+          id: 102,
+          name: "Combo Disney+ & HBO Max",
+          category: "Combo Streaming",
+          price: 25000,
+          badge: "Promo",
+          includes: ["2 Plataformas", "30 días", "Entrega inmediata"],
+          inCatalog: true,
+          whatsappEnabled: true,
+          logoEnabled: true,
+          logoText: "C",
+          logoUrl: "",
+          variants: [{ label: "30 días", price: 25000 }]
+        }
+      ],
+      accounts: [
+        { id: 1, platform: "Netflix Maestro 4K", cost: 42000 }
+      ]
+    };
+
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    // Pestañas
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-productos").classList.toggle("hidden", state.activeTab !== "productos");
+        document.getElementById("tab-cuentas").classList.toggle("hidden", state.activeTab !== "cuentas");
+        document.getElementById("tab-logos").classList.toggle("hidden", state.activeTab !== "logos");
+      });
+    });
+
+    // Botones de activación rápida: WhatsApp, Logo, Catálogo
+    function syncFlagsUI() {
+      const waBtn = document.getElementById("toggleWhatsapp");
+      const logoBtn = document.getElementById("toggleLogo");
+      const catBtn = document.getElementById("toggleCatalog");
+
+      waBtn.classList.toggle("is-on", state.flags.whatsapp);
+      document.getElementById("waStatusLabel").textContent = state.flags.whatsapp ? "ACTIVO" : "APAGADO";
+
+      logoBtn.classList.toggle("is-on", state.flags.logo);
+      document.getElementById("logoStatusLabel").textContent = state.flags.logo ? "ACTIVO" : "OCULTO";
+
+      catBtn.classList.toggle("is-on", state.flags.catalog);
+      document.getElementById("catalogStatusLabel").textContent = state.flags.catalog ? "VISIBLE" : "OCULTO";
+
+      renderPreview();
+    }
+
+    document.getElementById("toggleWhatsapp").addEventListener("click", () => {
+      state.flags.whatsapp = !state.flags.whatsapp;
+      syncFlagsUI();
+      showToast(state.flags.whatsapp ? "WhatsApp activado para el producto" : "WhatsApp desactivado");
+    });
+
+    document.getElementById("toggleLogo").addEventListener("click", () => {
+      state.flags.logo = !state.flags.logo;
+      syncFlagsUI();
+      showToast(state.flags.logo ? "Logo activado" : "Logo oculto");
+    });
+
+    document.getElementById("toggleCatalog").addEventListener("click", () => {
+      state.flags.catalog = !state.flags.catalog;
+      syncFlagsUI();
+      showToast(state.flags.catalog ? "Producto marcado para salir en catálogo" : "Producto oculto del catálogo");
+    });
+
+    // Ocultar / mostrar formulario
+    const formEl = document.getElementById("productForm");
+    const btnToggleForm = document.getElementById("btnToggleForm");
+    btnToggleForm.addEventListener("click", () => {
+      state.formVisible = !state.formVisible;
+      formEl.classList.toggle("hidden", !state.formVisible);
+      btnToggleForm.textContent = state.formVisible ? "Ocultar formulario" : "Mostrar formulario";
+    });
+
+    // Subir logo y presets
+    const fileInput = document.getElementById("logoFileInput");
+    document.getElementById("btnUploadLogo").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.logoDataUrl = String(reader.result);
+        state.flags.logo = true;
+        syncFlagsUI();
+        showToast("Logo cargado en la vista previa");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btnAddLogoPreset").addEventListener("click", () => {
+      const nameVal = document.getElementById("prodName").value.trim() || "TV";
+      state.logoDataUrl = "";
+      state.logoPresetText = nameVal.slice(0, 2).toUpperCase();
+      state.flags.logo = true;
+      syncFlagsUI();
+      showToast(`Logo "${state.logoPresetText}" aplicado`);
+    });
+
+    // Variantes dinámicas
+    const variantsContainer = document.getElementById("variantsContainer");
+    function renderVariants() {
+      variantsContainer.innerHTML = "";
+      state.variants.forEach((v) => {
+        const row = document.createElement("div");
+        row.className = "variant-row";
+        row.innerHTML = `
+          <input type="text" class="input-control var-label" value="${v.label}" placeholder="Ej: 30 días" />
+          <div class="money-wrap">
+            <span class="money-prefix">$</span>
+            <input type="text" inputmode="numeric" class="input-control money-input thousands-input var-price" value="${formatThousands(v.price)}" />
+          </div>
+          <button type="button" class="btn-icon-danger" title="Eliminar plazo">✕</button>
+        `;
+        const labelInput = row.querySelector(".var-label");
+        const priceInput = row.querySelector(".var-price");
+        const delBtn = row.querySelector(".btn-icon-danger");
+
+        labelInput.addEventListener("input", () => {
+          v.label = labelInput.value;
+          renderPreview();
+        });
+        priceInput.addEventListener("input", () => {
+          v.price = parseThousands(priceInput.value);
+          renderPreview();
+        });
+        delBtn.addEventListener("click", () => {
+          state.variants = state.variants.filter((item) => item.id !== v.id);
+          renderVariants();
+          renderPreview();
+        });
+
+        variantsContainer.appendChild(row);
+      });
+      attachThousandsListeners(variantsContainer);
+    }
+
+    document.getElementById("btnAddVariant").addEventListener("click", () => {
+      state.variants.push({ id: Date.now(), label: "90 días", price: 39000 });
+      renderVariants();
+      renderPreview();
+    });
+
+    // WhatsApp números dinámicos
+    function renderWhatsappManagers() {
+      const selectorList = document.getElementById("waSelectorList");
+      const managerList = document.getElementById("waManagerList");
+      selectorList.innerHTML = "";
+      managerList.innerHTML = "";
+
+      const activeSelected =
+        state.whatsappNumbers.find((w) => w.id === state.selectedWaId && w.active) ||
+        state.whatsappNumbers.find((w) => w.active);
+
+      document.getElementById("activeWaDisplay").textContent = activeSelected
+        ? `${activeSelected.phone} (${activeSelected.label})`
+        : "Ninguno activo";
+
+      state.whatsappNumbers.forEach((wa) => {
+        const item = document.createElement("div");
+        item.className = "wa-number-row";
+        const isSelected = activeSelected && activeSelected.id === wa.id;
+        item.innerHTML = `
+          <div style="font-size:0.84rem; font-weight:700; color:${wa.active ? "#f8fafc" : "#64748b"};">
+            ${wa.phone} <span style="font-weight:500; color:#94a3b8;">· ${wa.label}</span>
+          </div>
+          <button type="button" class="chip-active-wa ${wa.active ? "selected" : ""}">
+            ${wa.active ? "Activado" : "Activar"}
+          </button>
+          <button type="button" class="btn" style="padding:6px 10px; font-size:0.75rem; border-color:${isSelected ? "#a855f7" : ""};">
+            ${isSelected ? "★ Elegido" : "Usar"}
+          </button>
+        `;
+
+        const toggleBtn = item.querySelector(".chip-active-wa");
+        const selectBtn = item.querySelectorAll("button")[1];
+
+        toggleBtn.addEventListener("click", () => {
+          wa.active = !wa.active;
+          if (!wa.active && state.selectedWaId === wa.id) {
+            const next = state.whatsappNumbers.find((x) => x.active);
+            state.selectedWaId = next ? next.id : null;
+          }
+          renderWhatsappManagers();
+          renderPreview();
+          showToast(wa.active ? `Número ${wa.phone} activado` : `Número ${wa.phone} desactivado`);
+        });
+
+        selectBtn.addEventListener("click", () => {
+          wa.active = true;
+          state.selectedWaId = wa.id;
+          state.flags.whatsapp = true;
+          syncFlagsUI();
+          renderWhatsappManagers();
+          showToast(`Pedido asignado a ${wa.phone}`);
+        });
+
+        selectorList.appendChild(item);
+        managerList.appendChild(item.cloneNode(true));
+      });
+
+      // Re-bind manager list buttons
+      Array.from(managerList.children).forEach((rowEl, idx) => {
+        const wa = state.whatsappNumbers[idx];
+        const toggleBtn = rowEl.querySelector(".chip-active-wa");
+        const selectBtn = rowEl.querySelectorAll("button")[1];
+        toggleBtn.addEventListener("click", () => {
+          wa.active = !wa.active;
+          renderWhatsappManagers();
+          renderPreview();
+        });
+        selectBtn.addEventListener("click", () => {
+          wa.active = true;
+          state.selectedWaId = wa.id;
+          renderWhatsappManagers();
+          renderPreview();
+        });
+      });
+    }
+
+    document.getElementById("btnAddWa").addEventListener("click", () => {
+      const input = document.getElementById("newWaInput");
+      const phone = input.value.trim();
+      if (!phone) return;
+      const newId = Date.now();
+      state.whatsappNumbers.push({ id: newId, phone, label: "Línea adicional", active: true });
+      state.selectedWaId = newId;
+      input.value = "";
+      renderWhatsappManagers();
+      renderPreview();
+      showToast("Número de WhatsApp agregado y activado");
+    });
+
+    // Logos presets tab
+    function renderPresets() {
+      const container = document.getElementById("logosPresetList");
+      container.innerHTML = "";
+      state.presets.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn";
+        btn.style.justifyContent = "flex-start";
+        btn.textContent = `🎨 Activar logo ${p}`;
+        btn.addEventListener("click", () => {
+          state.logoDataUrl = "";
+          state.logoPresetText = p.slice(0, 2).toUpperCase();
+          state.flags.logo = true;
+          syncFlagsUI();
+          showToast(`Logo de ${p} activado`);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // Vista previa dinámica
+    function renderPreview() {
+      const name = document.getElementById("prodName").value.trim() || "Producto sin nombre";
+      const category = document.getElementById("prodCategory").value;
+      const priceVal = parseThousands(document.getElementById("prodPrice").value);
+      const badge = document.getElementById("prodBadge").value.trim();
+      const includesRaw = document.getElementById("prodIncludes").value;
+
+      document.getElementById("previewName").textContent = name;
+      document.getElementById("previewCategory").textContent = category.toUpperCase();
+      document.getElementById("previewPrice").textContent = `$ ${formatThousands(priceVal)} COP`;
+
+      const badgeEl = document.getElementById("previewBadge");
+      if (badge) {
+        badgeEl.classList.remove("hidden");
+        badgeEl.textContent = badge;
+      } else {
+        badgeEl.classList.add("hidden");
+      }
+
+      const logoBox = document.getElementById("previewLogoBox");
+      if (!state.flags.logo) {
+        logoBox.classList.add("hidden");
+      } else {
+        logoBox.classList.remove("hidden");
+        if (state.logoDataUrl) {
+          logoBox.innerHTML = `<img src="${state.logoDataUrl}" alt="Logo" />`;
+        } else {
+          logoBox.textContent = state.logoPresetText || name.slice(0, 2).toUpperCase();
+        }
+      }
+
+      const chipsEl = document.getElementById("previewIncludesChips");
+      chipsEl.innerHTML = "";
+      includesRaw
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .forEach((inc) => {
+          const span = document.createElement("span");
+          span.className = "inc-chip";
+          span.textContent = `✓ ${inc}`;
+          chipsEl.appendChild(span);
+        });
+
+      const activeWa =
+        state.whatsappNumbers.find((w) => w.id === state.selectedWaId && w.active) ||
+        state.whatsappNumbers.find((w) => w.active);
+
+      const waText = state.flags.whatsapp
+        ? activeWa
+          ? `WhatsApp: ${activeWa.phone}`
+          : "WhatsApp: Activa un número"
+        : "WhatsApp desactivado";
+
+      const varText = state.variants.length
+        ? state.variants.map((v) => `${v.label}: $${formatThousands(v.price)}`).join(" · ")
+        : "Sin variantes";
+
+      document.getElementById("previewVariantsSummary").textContent = `${varText} | ${waText}`;
+
+      const catFlag = document.getElementById("previewCatalogFlag");
+      if (state.flags.catalog) {
+        catFlag.textContent = "● Sale en catálogo";
+        catFlag.style.color = "#34d399";
+      } else {
+        catFlag.textContent = "○ Oculto en catálogo";
+        catFlag.style.color = "#f87171";
+      }
+    }
+
+    // Catálogo de productos
+    function renderCatalog() {
+      const list = document.getElementById("catalogList");
+      list.innerHTML = "";
+      document.getElementById("catalogCount").textContent = state.products.length;
+
+      state.products.forEach((prod) => {
+        const card = document.createElement("div");
+        card.className = `catalog-item ${prod.inCatalog ? "" : "hidden-item"}`;
+        card.innerHTML = `
+          <div>
+            <div style="font-weight:800; font-size:0.94rem;">${prod.name}</div>
+            <div style="font-size:0.82rem; color:#fbbf24; font-weight:700;">$ ${formatThousands(prod.price)} COP</div>
+            <div style="font-size:0.74rem; color:#94a3b8;">
+              ${prod.inCatalog ? "En catálogo" : "Oculto"} · ${prod.whatsappEnabled ? "WA Activo" : "Sin WA"}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-toggle-vis" style="padding:7px 10px; font-size:0.78rem;">
+              ${prod.inCatalog ? "Ocultar" : "Mostrar"}
+            </button>
+            <button type="button" class="btn-icon-danger btn-del-prod" style="width:32px; height:32px;">✕</button>
+          </div>
+        `;
+
+        card.querySelector(".btn-toggle-vis").addEventListener("click", () => {
+          prod.inCatalog = !prod.inCatalog;
+          renderCatalog();
+          showToast(prod.inCatalog ? `"${prod.name}" visible en catálogo` : `"${prod.name}" oculto`);
+        });
+
+        card.querySelector(".btn-del-prod").addEventListener("click", () => {
+          state.products = state.products.filter((p) => p.id !== prod.id);
+          renderCatalog();
+          showToast("Producto eliminado");
+        });
+
+        list.appendChild(card);
+      });
+    }
+
+    // Guardar nuevo producto
+    document.getElementById("productForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("prodName").value.trim();
+      if (!name) {
+        showToast("Escribe el nombre del producto");
+        return;
+      }
+      const newProd = {
+        id: Date.now(),
+        name,
+        category: document.getElementById("prodCategory").value,
+        price: parseThousands(document.getElementById("prodPrice").value),
+        badge: document.getElementById("prodBadge").value.trim(),
+        includes: document
+          .getElementById("prodIncludes")
+          .value.split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        inCatalog: state.flags.catalog,
+        whatsappEnabled: state.flags.whatsapp,
+        logoEnabled: state.flags.logo,
+        logoText: state.logoPresetText || name.slice(0, 2).toUpperCase(),
+        logoUrl: state.logoDataUrl,
+        variants: state.variants.map((v) => ({ label: v.label, price: v.price }))
+      };
+      state.products.unshift(newProd);
+      renderCatalog();
+      showToast(`"${name}" guardado`);
+    });
+
+    document.getElementById("btnResetForm").addEventListener("click", () => {
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodPrice").value = "";
+      document.getElementById("prodBadge").value = "";
+      document.getElementById("prodIncludes").value = "";
+      state.logoDataUrl = "";
+      renderPreview();
+      showToast("Formulario limpiado");
+    });
+
+    // Cuentas con punto de mil
+    function renderAccounts() {
+      const list = document.getElementById("accountsList");
+      list.innerHTML = "";
+      document.getElementById("accountsCount").textContent = state.accounts.length;
+      state.accounts.forEach((acc) => {
+        const row = document.createElement("div");
+        row.className = "catalog-item";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700; font-size:0.9rem;">${acc.platform}</div>
+            <div style="font-size:0.82rem; color:#34d399; font-weight:700;">$ ${formatThousands(acc.cost)} COP</div>
+          </div>
+          <button type="button" class="btn-icon-danger" style="width:32px; height:32px;">✕</button>
+        `;
+        row.querySelector(".btn-icon-danger").addEventListener("click", () => {
+          state.accounts = state.accounts.filter((a) => a.id !== acc.id);
+          renderAccounts();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("accountForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const platform = document.getElementById("accPlatform").value.trim();
+      const cost = parseThousands(document.getElementById("accCost").value);
+      if (!platform) return;
+      state.accounts.push({ id: Date.now(), platform, cost });
+      document.getElementById("accPlatform").value = "";
+      document.getElementById("accCost").value = "";
+      renderAccounts();
+      showToast("Cuenta agregada");
+    });
+
+    // Bloquear / Reiniciar
+    document.getElementById("btnLock").addEventListener("click", () => {
+      state.locked = !state.locked;
+      document.getElementById("btnLock").textContent = state.locked ? "🔓 Desbloquear" : "🔒 Bloquear";
+      showToast(state.locked ? "Modo bloqueo activado" : "Panel desbloqueado");
+    });
+
+    document.getElementById("btnClose").addEventListener("click", () => {
+      renderPreview();
+      showToast("Vista sincronizada");
+    });
+
+    ["prodName", "prodCategory", "prodBadge", "prodIncludes"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderPreview);
+      document.getElementById(id).addEventListener("change", renderPreview);
+    });
+
+    attachThousandsListeners(document);
+    renderVariants();
+    renderWhatsappManagers();
+    renderPresets();
+    renderCatalog();
+    renderAccounts();
+    syncFlagsUI();
+    renderPreview();
+  </script>
+</body>
+</html>
