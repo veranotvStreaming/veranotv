@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeranoTV — Catálogo & Panel de Gestión</title>
+  <style>
+    :root {
+      --bg-app: #090714;
+      --bg-panel: #120e26;
+      --bg-card: #191433;
+      --bg-input: #141029;
+      --border-subtle: rgba(168, 85, 247, 0.22);
+      --border-active: #9333ea;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --purple: #7c3aed;
+      --purple-bright: #9333ea;
+      --green: #10b981;
+      --green-dark: #059669;
+      --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --rose: #f43f5e;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #1f1447 0%, var(--bg-app) 62%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .catalog-container {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+    }
+
+    /* Barra superior del catálogo cliente con candado en la esquina */
+    .catalog-header {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.24);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      color: #e9d5ff;
+    }
+
+    .brand-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Botón candado en la esquina para ingresar el PIN */
+    .corner-lock-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: rgba(25, 20, 51, 0.9);
+      color: #e2e8f0;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .corner-lock-btn:hover {
+      border-color: #c084fc;
+      background: rgba(124, 58, 237, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .corner-lock-btn.unlocked {
+      border-color: rgba(16, 185, 129, 0.6);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    /* Filtros de categoría */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .filter-chip.active {
+      background: linear-gradient(135deg, #7e22ce, #6b21a8);
+      border-color: #c084fc;
+      color: #fff;
+    }
+
+    /* Grid de productos para clientes */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(168, 85, 247, 0.48);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(124, 58, 237, 0.25);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-weight: 900;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .card-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-cat {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #a855f7;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .card-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      white-space: nowrap;
+    }
+
+    .card-includes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .include-pill {
+      font-size: 0.74rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+    }
+
+    .variant-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .variant-pill {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .variant-pill.selected {
+      border-color: #a855f7;
+      background: rgba(124, 58, 237, 0.25);
+      color: #fff;
+    }
+
+    .card-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .card-price {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fbbf24;
+    }
+
+    .btn-wa-order {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-wa-order:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-wa-order.disabled {
+      background: rgba(148, 163, 184, 0.18);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    /* Modal de ingreso de PIN */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 12, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .pin-modal {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .pin-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-align: center;
+      outline: none;
+    }
+
+    .pin-input:focus {
+      border-color: var(--purple-bright);
+    }
+
+    /* Drawer / Panel de Gestión (oculto hasta ingresar PIN correcto) */
+    .admin-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 12, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: flex-end;
+      z-index: 70;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border-subtle);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      color: #a855f7;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .brand-desc {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.4;
+      margin-top: 6px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-active);
+    }
+
+    .btn-ghost-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #7e22ce, #6b21a8);
+      border-color: #c084fc;
+      color: #fff;
+    }
+
+    .tab-btn.full-span {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+      padding-left: 16px;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .badge-plus {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(147, 51, 234, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      color: #e9d5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .activation-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .toggle-pill {
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 10px 8px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .toggle-pill .status-dot {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text-muted);
+    }
+
+    .toggle-pill.is-on[data-kind="whatsapp"] {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: rgba(16, 185, 129, 0.14);
+      color: #ecfdf5;
+    }
+
+    .toggle-pill.is-on[data-kind="whatsapp"] .status-dot {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .toggle-pill.is-on[data-kind="logo"] {
+      border-color: rgba(6, 182, 212, 0.65);
+      background: rgba(6, 182, 212, 0.14);
+      color: #ecfeff;
+    }
+
+    .toggle-pill.is-on[data-kind="logo"] .status-dot {
+      background: var(--cyan);
+      color: #083344;
+    }
+
+    .toggle-pill.is-on[data-kind="catalog"] {
+      border-color: rgba(168, 85, 247, 0.75);
+      background: rgba(168, 85, 247, 0.16);
+      color: #faf5ff;
+    }
+
+    .toggle-pill.is-on[data-kind="catalog"] .status-dot {
+      background: var(--purple-bright);
+      color: #fff;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .input-control:focus,
+    .select-control:focus {
+      border-color: var(--border-active);
+    }
+
+    .money-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .money-prefix {
+      position: absolute;
+      left: 14px;
+      color: var(--amber);
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .money-input {
+      padding-left: 32px !important;
+      font-weight: 700;
+    }
+
+    .media-row {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 10px;
+    }
+
+    .btn-upload {
+      background: #142238;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      border-radius: var(--radius-md);
+      padding: 11px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-add-logo {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 11px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .dynamic-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px dashed rgba(168, 85, 247, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .variant-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-icon-danger {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wa-number-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip-active-wa {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      cursor: pointer;
+    }
+
+    .chip-active-wa.selected {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .admin-prod-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- VISTA PRINCIPAL DEL CATÁLOGO (PARA CLIENTES) -->
+  <div class="catalog-container" id="clientCatalogView">
+    <header class="catalog-header">
+      <div class="brand-block">
+        <div class="brand-row">
+          <span class="brand-name">VeranoTV</span>
+          <span class="brand-badge">Catálogo Oficial</span>
+        </div>
+        <p class="brand-subtitle">Elige tu plataforma o combo y pide directamente por WhatsApp.</p>
+      </div>
+
+      <!-- Candado en la esquina superior derecha para abrir PIN y gestión -->
+      <button
+        type="button"
+        class="corner-lock-btn"
+        id="btnOpenPinModal"
+        title="Acceso administrador (PIN)"
+        aria-label="Abrir acceso de administrador"
+      >
+        🔒
+      </button>
+    </header>
+
+    <!-- Filtros rápidos -->
+    <div class="filter-bar" id="categoryFilters">
+      <button type="button" class="filter-chip active" data-cat="Todos">Todos</button>
+      <button type="button" class="filter-chip" data-cat="Plataforma">Plataforma</button>
+      <button type="button" class="filter-chip" data-cat="Combo Streaming">Combo Streaming</button>
+      <button type="button" class="filter-chip" data-cat="IPTV / TV Box">IPTV / TV Box</button>
+      <button type="button" class="filter-chip" data-cat="Cuenta Completa">Cuenta Completa</button>
+    </div>
+
+    <!-- Tarjetas de productos visibles -->
+    <section class="products-grid" id="clientProductsGrid"></section>
+  </div>
+
+  <!-- MODAL DE PIN PARA INGRESAR AL PANEL DE GESTIÓN -->
+  <div class="modal-backdrop hidden" id="pinModalBackdrop">
+    <div class="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span>🔒</span>
+          <h2 id="pinModalTitle" style="font-size:1.05rem; font-weight:800;">Acceso Panel de Gestión</h2>
+        </div>
+        <button type="button" class="btn btn-ghost-icon" id="btnClosePinModal">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.4;">
+        Ingresa el PIN de administrador para abrir el panel de gestión (PIN por defecto: <strong style="color:#e2e8f0;">1234</strong>).
+      </p>
+      <form id="pinForm" style="display:flex; flex-direction:column; gap:10px;">
+        <input
+          type="password"
+          id="pinInput"
+          class="pin-input"
+          inputmode="numeric"
+          maxlength="8"
+          placeholder="••••"
+          autocomplete="off"
+          required
+        />
+        <div id="pinError" style="font-size:0.78rem; color:#fda4af; min-height:18px;"></div>
+        <div style="display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1; padding:11px;">Entrar al Panel</button>
+          <button type="button" class="btn" id="btnCancelPin">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PANEL DE GESTIÓN (SOLO SE MUESTRA TRAS INGRESAR EL PIN) -->
+  <div class="admin-drawer-backdrop hidden" id="adminPanelBackdrop">
+    <div class="app-shell">
+      <header class="top-bar">
+        <div>
+          <div class="brand-title">
+            <span>🔓</span>
+            <span>Panel de Gestión</span>
+          </div>
+          <div class="brand-sub">VeranoTV</div>
+          <p class="brand-desc">
+            Crea productos, activa WhatsApp, logos y visibilidad en catálogo con punto de mil automático.
+          </p>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn" id="btnLockPanel">🔒 Bloquear</button>
+          <button type="button" class="btn btn-ghost-icon" id="btnClosePanel" title="Volver al catálogo">✕</button>
+        </div>
+      </header>
+
+      <nav class="tabs-grid" aria-label="Secciones del panel">
+        <button type="button" class="tab-btn active" data-tab="productos">📦 Productos / Crear</button>
+        <button type="button" class="tab-btn" data-tab="cuentas">🔑 Cuentas (<span id="accountsCount">1</span>)</button>
+        <button type="button" class="tab-btn full-span" data-tab="logos">🖼️ Logos Plataformas & WhatsApp</button>
+      </nav>
+
+      <!-- TAB 1: PRODUCTOS / CREAR -->
+      <main id="tab-productos" class="section-card">
+        <div class="section-header">
+          <div class="section-left">
+            <div class="badge-plus">+</div>
+            <div>
+              <div class="section-title">Crear Nuevo Producto</div>
+              <div class="section-subtitle">Define canales, precios con punto de mil y visibilidad en catálogo</div>
+            </div>
+          </div>
+          <button type="button" class="btn" id="btnToggleForm">Ocultar formulario</button>
+        </div>
+
+        <!-- Botones rápidos de activación: WhatsApp, Logo, Catálogo -->
+        <div class="activation-bar">
+          <button type="button" class="toggle-pill is-on" id="toggleWhatsapp" data-kind="whatsapp">
+            <span>💬 WhatsApp</span>
+            <span class="status-dot" id="waStatusLabel">ACTIVO</span>
+          </button>
+          <button type="button" class="toggle-pill is-on" id="toggleLogo" data-kind="logo">
+            <span>🖼️ Logo / Imagen</span>
+            <span class="status-dot" id="logoStatusLabel">ACTIVO</span>
+          </button>
+          <button type="button" class="toggle-pill is-on" id="toggleCatalog" data-kind="catalog">
+            <span>🛍️ En Catálogo</span>
+            <span class="status-dot" id="catalogStatusLabel">VISIBLE</span>
+          </button>
+        </div>
+
+        <form id="productForm" class="section-card" style="padding:14px; background:rgba(14, 11, 31, 0.55);" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="prodName"><span>Nombre del producto *</span></label>
+            <input id="prodName" type="text" class="input-control" placeholder="Ej: Netflix 4K — 1 Pantalla (30 días)" value="Netflix 4 pantallas" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="prodCategory">Categoría</label>
+            <select id="prodCategory" class="select-control">
+              <option value="Plataforma" selected>Plataforma</option>
+              <option value="Combo Streaming">Combo Streaming</option>
+              <option value="IPTV / TV Box">IPTV / TV Box</option>
+              <option value="Cuenta Completa">Cuenta Completa</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="prodPrice">
+              <span>Precio base (COP) *</span>
+              <span class="field-hint">Punto de mil automático</span>
+            </label>
+            <div class="money-wrap">
+              <span class="money-prefix">$</span>
+              <input id="prodPrice" type="text" inputmode="numeric" class="input-control money-input thousands-input" value="15.000" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="prodBadge">Etiqueta superior (opcional)</label>
+            <input id="prodBadge" type="text" class="input-control" placeholder="Ej: Nuevo / Combo #27" value="Más vendido" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="prodIncludes">
+              <span>Incluye (separado por comas)</span>
+              <span class="field-hint">Etiquetas en la tarjeta</span>
+            </label>
+            <input id="prodIncludes" type="text" class="input-control" value="Ultra HD 4K, Perfil PIN, Renovación rápida" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label"><span>Imagen / Logo</span></label>
+            <div class="media-row">
+              <button type="button" class="btn-upload" id="btnUploadLogo">🖼️ Subir logo</button>
+              <button type="button" class="btn-add-logo" id="btnAddLogoPreset">+ Agregar</button>
+            </div>
+            <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
+          </div>
+
+          <!-- Variantes / Plazos dinámicos -->
+          <div class="dynamic-box">
+            <div class="section-header">
+              <div>
+                <div class="field-label">Variantes / Plazos y su precio ($)</div>
+                <div class="field-hint">Agrega plazos con punto de mil</div>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnAddVariant">+ Plazo</button>
+            </div>
+            <div id="variantsContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+          <!-- Selector de número de WhatsApp -->
+          <div class="dynamic-box">
+            <div class="section-header">
+              <div class="field-label">Número de WhatsApp para pedidos</div>
+              <span class="field-hint" id="activeWaDisplay">+57 310 456 7890</span>
+            </div>
+            <div id="waSelectorList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr auto; gap:10px;">
+            <button type="submit" class="btn btn-success" style="padding:12px;">💾 Publicar en Catálogo</button>
+            <button type="button" class="btn" id="btnResetForm">Limpiar</button>
+          </div>
+        </form>
+
+        <!-- Control de productos existentes -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>Productos registrados (<span id="adminProdCount">0</span>)</span>
+            <span class="field-hint">Mostrar / ocultar en catálogo cliente</span>
+          </div>
+          <div id="adminProductsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </main>
+
+      <!-- TAB 2: CUENTAS -->
+      <section id="tab-cuentas" class="section-card hidden">
+        <div class="section-title">🔑 Gestión de Cuentas & Costos</div>
+        <p class="section-subtitle">Registra costos de cuentas con formato de punto de mil.</p>
+        <form id="accountForm" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="field-group">
+            <label class="field-label" for="accPlatform">Plataforma / Proveedor</label>
+            <input id="accPlatform" type="text" class="input-control" placeholder="Ej: Disney+ Premium" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="accCost">Costo de cuenta (COP)</label>
+            <div class="money-wrap">
+              <span class="money-prefix">$</span>
+              <input id="accCost" type="text" inputmode="numeric" class="input-control money-input thousands-input" value="42.000" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Agregar cuenta</button>
+        </form>
+        <div id="accountsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </section>
+
+      <!-- TAB 3: LOGOS PLATAFORMAS & WHATSAPP -->
+      <section id="tab-logos" class="section-card hidden">
+        <div class="section-title">🖼️ Activación de WhatsApp y Logos</div>
+        <p class="section-subtitle">Activa o desactiva números de WhatsApp y logos rápidos.</p>
+        <div class="dynamic-box">
+          <div class="field-label">Números de WhatsApp</div>
+          <div style="display:flex; gap:8px;">
+            <input id="newWaInput" type="text" class="input-control" placeholder="Ej: +57 315 234 5678" />
+            <button type="button" class="btn btn-success" id="btnAddWa">+ Añadir</button>
+          </div>
+          <div id="waManagerList" style="display:flex; flex-direction:column; gap:8px; margin-top:6px;"></div>
+        </div>
+        <div class="dynamic-box">
+          <div class="field-label">Logos rápidos de plataformas</div>
+          <div id="logosPresetList" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Listo</div>
+
+  <script>
+    const ADMIN_PIN = "1234";
+
+    function formatThousands(value) {
+      const digits = String(value ?? "").replace(/\D/g, "");
+      if (!digits) return "";
+      return Number(digits).toLocaleString("es-CO");
+    }
+
+    function parseThousands(formatted) {
+      const digits = String(formatted ?? "").replace(/\D/g, "");
+      return digits ? Number(digits) : 0;
+    }
+
+    function attachThousandsListeners(root = document) {
+      root.querySelectorAll(".thousands-input").forEach((input) => {
+        if (input.dataset.boundThousands) return;
+        input.dataset.boundThousands = "1";
+        input.value = formatThousands(input.value);
+        input.addEventListener("input", () => {
+          const atEnd = input.selectionStart === input.value.length;
+          input.value = formatThousands(input.value);
+          if (atEnd) {
+            input.setSelectionRange(input.value.length, input.value.length);
+          }
+        });
+      });
+    }
+
+    const state = {
+      isAuthenticated: false,
+      selectedCategoryFilter: "Todos",
+      activeTab: "productos",
+      formVisible: true,
+      flags: {
+        whatsapp: true,
+        logo: true,
+        catalog: true
+      },
+      logoDataUrl: "",
+      logoPresetText: "N",
+      variants: [
+        { id: 1, label: "30 días", price: 15000 },
+        { id: 2, label: "60 días", price: 28000 }
+      ],
+      whatsappNumbers: [
+        { id: 1, phone: "+57 310 456 7890", label: "Ventas Principal", active: true },
+        { id: 2, phone: "+57 320 987 6543", label: "Soporte & Renovaciones", active: true }
+      ],
+      selectedWaId: 1,
+      presets: ["Netflix", "Disney+", "HBO Max", "Prime Video", "Paramount+", "Crunchyroll"],
+      products: [
+        {
+          id: 101,
+          name: "Netflix 4 pantallas",
+          category: "Plataforma",
+          price: 15000,
+          badge: "Más vendido",
+          includes: ["Ultra HD 4K", "Perfil PIN", "Renovación rápida"],
+          inCatalog: true,
+          whatsappEnabled: true,
+          logoEnabled: true,
+          logoText: "NF",
+          logoUrl: "",
+          waPhone: "+57 310 456 7890",
+          selectedVariantIdx: 0,
+          variants: [
+            { label: "30 días", price: 15000 },
+            { label: "60 días", price: 28000 }
+          ]
+        },
+        {
+          id: 102,
+          name: "Combo Disney+ & HBO Max",
+          category: "Combo Streaming",
+          price: 25000,
+          badge: "Promo",
+          includes: ["2 Plataformas", "30 días", "Entrega inmediata"],
+          inCatalog: true,
+          whatsappEnabled: true,
+          logoEnabled: true,
+          logoText: "CB",
+          logoUrl: "",
+          waPhone: "+57 310 456 7890",
+          selectedVariantIdx: 0,
+          variants: [{ label: "30 días", price: 25000 }]
+        }
+      ],
+      accounts: [{ id: 1, platform: "Netflix Maestro 4K", cost: 42000 }]
+    };
+
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    // Control del candado y PIN
+    const pinModalBackdrop = document.getElementById("pinModalBackdrop");
+    const adminPanelBackdrop = document.getElementById("adminPanelBackdrop");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+    const btnOpenPinModal = document.getElementById("btnOpenPinModal");
+
+    function updateLockButtonState() {
+      btnOpenPinModal.textContent = state.isAuthenticated ? "🔓" : "🔒";
+      btnOpenPinModal.classList.toggle("unlocked", state.isAuthenticated);
+    }
+
+    btnOpenPinModal.addEventListener("click", () => {
+      if (state.isAuthenticated) {
+        adminPanelBackdrop.classList.remove("hidden");
+        return;
+      }
+      pinError.textContent = "";
+      pinInput.value = "";
+      pinModalBackdrop.classList.remove("hidden");
+      setTimeout(() => pinInput.focus(), 60);
+    });
+
+    document.getElementById("btnClosePinModal").addEventListener("click", () => {
+      pinModalBackdrop.classList.add("hidden");
+    });
+
+    document.getElementById("btnCancelPin").addEventListener("click", () => {
+      pinModalBackdrop.classList.add("hidden");
+    });
+
+    document.getElementById("pinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (pinInput.value.trim() === ADMIN_PIN) {
+        state.isAuthenticated = true;
+        updateLockButtonState();
+        pinModalBackdrop.classList.add("hidden");
+        adminPanelBackdrop.classList.remove("hidden");
+        showToast("PIN correcto · Panel de gestión abierto");
+      } else {
+        pinError.textContent = "PIN incorrecto. Intenta nuevamente (1234).";
+        pinInput.select();
+      }
+    });
+
+    function lockAndClosePanel() {
+      state.isAuthenticated = false;
+      updateLockButtonState();
+      adminPanelBackdrop.classList.add("hidden");
+      showToast("Panel bloqueado · Catálogo cliente activo");
+    }
+
+    document.getElementById("btnLockPanel").addEventListener("click", lockAndClosePanel);
+    document.getElementById("btnClosePanel").addEventListener("click", () => {
+      adminPanelBackdrop.classList.add("hidden");
+    });
+
+    // Filtros de categoría del catálogo cliente
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.selectedCategoryFilter = chip.dataset.cat;
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        renderClientCatalog();
+      });
+    });
+
+    // Renderizado del catálogo para clientes
+    function renderClientCatalog() {
+      const grid = document.getElementById("clientProductsGrid");
+      grid.innerHTML = "";
+
+      const visibleProducts = state.products.filter((p) => {
+        if (!p.inCatalog) return false;
+        if (state.selectedCategoryFilter !== "Todos" && p.category !== state.selectedCategoryFilter) {
+          return false;
+        }
+        return true;
+      });
+
+      if (!visibleProducts.length) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; background:var(--bg-panel); border:1px solid var(--border-subtle); border-radius:18px; padding:24px; text-align:center; color:var(--text-muted);">
+            No hay productos visibles en esta categoría por el momento.
+          </div>
+        `;
+        return;
+      }
+
+      visibleProducts.forEach((prod) => {
+        const activeVariant = prod.variants[prod.selectedVariantIdx] || null;
+        const displayPrice = activeVariant ? activeVariant.price : prod.price;
+        const variantLabel = activeVariant ? ` (${activeVariant.label})` : "";
+
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        const logoHtml = prod.logoEnabled
+          ? prod.logoUrl
+            ? `<div class="card-logo"><img src="${prod.logoUrl}" alt="${prod.name}" /></div>`
+            : `<div class="card-logo">${prod.logoText || prod.name.slice(0, 2).toUpperCase()}</div>`
+          : "";
+
+        const badgeHtml = prod.badge ? `<span class="card-badge">${prod.badge}</span>` : "";
+
+        const includesHtml = prod.includes.length
+          ? `<div class="card-includes">${prod.includes.map((inc) => `<span class="include-pill">✓ ${inc}</span>`).join("")}</div>`
+          : "";
+
+        const variantsHtml = prod.variants.length
+          ? `<div class="variant-pills">${prod.variants
+              .map(
+                (v, idx) =>
+                  `<button type="button" class="variant-pill ${idx === prod.selectedVariantIdx ? "selected" : ""}" data-vidx="${idx}">${v.label} · $${formatThousands(v.price)}</button>`
+              )
+              .join("")}</div>`
+          : "";
+
+        const cleanPhone = (prod.waPhone || "").replace(/\D/g, "");
+        const waMsg = encodeURIComponent(
+          `Hola VeranoTV, quiero pedir: ${prod.name}${variantLabel} por $ ${formatThousands(displayPrice)} COP.`
+        );
+        const waHref = prod.whatsappEnabled && cleanPhone ? `https://wa.me/${cleanPhone}?text=${waMsg}` : "#";
+        const waBtnClass = prod.whatsappEnabled && cleanPhone ? "btn-wa-order" : "btn-wa-order disabled";
+        const waBtnText = prod.whatsappEnabled && cleanPhone ? "💬 Pedir por WhatsApp" : "WhatsApp no disponible";
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="card-logo-wrap">
+                ${logoHtml}
+                <div>
+                  <div class="card-cat">${prod.category}</div>
+                  <h3 class="card-title">${prod.name}</h3>
+                </div>
+              </div>
+              ${badgeHtml}
+            </div>
+            <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+              ${includesHtml}
+              ${variantsHtml}
+            </div>
+          </div>
+          <div>
+            <div class="card-price-row">
+              <span class="card-price">$ ${formatThousands(displayPrice)} COP</span>
+            </div>
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="${waBtnClass}" style="margin-top:10px;">
+              ${waBtnText}
+            </a>
+          </div>
+        `;
+
+        card.querySelectorAll(".variant-pill").forEach((vBtn) => {
+          vBtn.addEventListener("click", () => {
+            prod.selectedVariantIdx = Number(vBtn.dataset.vidx);
+            renderClientCatalog();
+          });
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Pestañas del panel de gestión
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-productos").classList.toggle("hidden", state.activeTab !== "productos");
+        document.getElementById("tab-cuentas").classList.toggle("hidden", state.activeTab !== "cuentas");
+        document.getElementById("tab-logos").classList.toggle("hidden", state.activeTab !== "logos");
+      });
+    });
+
+    // Interruptores rápidos: WhatsApp, Logo, Catálogo
+    function syncFlagsUI() {
+      document.getElementById("toggleWhatsapp").classList.toggle("is-on", state.flags.whatsapp);
+      document.getElementById("waStatusLabel").textContent = state.flags.whatsapp ? "ACTIVO" : "APAGADO";
+
+      document.getElementById("toggleLogo").classList.toggle("is-on", state.flags.logo);
+      document.getElementById("logoStatusLabel").textContent = state.flags.logo ? "ACTIVO" : "OCULTO";
+
+      document.getElementById("toggleCatalog").classList.toggle("is-on", state.flags.catalog);
+      document.getElementById("catalogStatusLabel").textContent = state.flags.catalog ? "VISIBLE" : "OCULTO";
+    }
+
+    document.getElementById("toggleWhatsapp").addEventListener("click", () => {
+      state.flags.whatsapp = !state.flags.whatsapp;
+      syncFlagsUI();
+      showToast(state.flags.whatsapp ? "WhatsApp activado" : "WhatsApp desactivado");
+    });
+
+    document.getElementById("toggleLogo").addEventListener("click", () => {
+      state.flags.logo = !state.flags.logo;
+      syncFlagsUI();
+      showToast(state.flags.logo ? "Logo activado" : "Logo oculto");
+    });
+
+    document.getElementById("toggleCatalog").addEventListener("click", () => {
+      state.flags.catalog = !state.flags.catalog;
+      syncFlagsUI();
+      showToast(state.flags.catalog ? "Saldrá en catálogo" : "Oculto del catálogo");
+    });
+
+    // Ocultar/mostrar formulario
+    const formEl = document.getElementById("productForm");
+    const btnToggleForm = document.getElementById("btnToggleForm");
+    btnToggleForm.addEventListener("click", () => {
+      state.formVisible = !state.formVisible;
+      formEl.classList.toggle("hidden", !state.formVisible);
+      btnToggleForm.textContent = state.formVisible ? "Ocultar formulario" : "Mostrar formulario";
+    });
+
+    // Subir logo o preset
+    const fileInput = document.getElementById("logoFileInput");
+    document.getElementById("btnUploadLogo").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.logoDataUrl = String(reader.result);
+        state.flags.logo = true;
+        syncFlagsUI();
+        showToast("Logo cargado");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btnAddLogoPreset").addEventListener("click", () => {
+      const nameVal = document.getElementById("prodName").value.trim() || "TV";
+      state.logoDataUrl = "";
+      state.logoPresetText = nameVal.slice(0, 2).toUpperCase();
+      state.flags.logo = true;
+      syncFlagsUI();
+      showToast(`Logo "${state.logoPresetText}" listo`);
+    });
+
+    // Variantes dinámicas con punto de mil
+    const variantsContainer = document.getElementById("variantsContainer");
+    function renderVariants() {
+      variantsContainer.innerHTML = "";
+      state.variants.forEach((v) => {
+        const row = document.createElement("div");
+        row.className = "variant-row";
+        row.innerHTML = `
+          <input type="text" class="input-control var-label" value="${v.label}" placeholder="Ej: 30 días" />
+          <div class="money-wrap">
+            <span class="money-prefix">$</span>
+            <input type="text" inputmode="numeric" class="input-control money-input thousands-input var-price" value="${formatThousands(v.price)}" />
+          </div>
+          <button type="button" class="btn-icon-danger" title="Eliminar">✕</button>
+        `;
+        row.querySelector(".var-label").addEventListener("input", (e) => {
+          v.label = e.target.value;
+        });
+        row.querySelector(".var-price").addEventListener("input", (e) => {
+          v.price = parseThousands(e.target.value);
+        });
+        row.querySelector(".btn-icon-danger").addEventListener("click", () => {
+          state.variants = state.variants.filter((item) => item.id !== v.id);
+          renderVariants();
+        });
+        variantsContainer.appendChild(row);
+      });
+      attachThousandsListeners(variantsContainer);
+    }
+
+    document.getElementById("btnAddVariant").addEventListener("click", () => {
+      state.variants.push({ id: Date.now(), label: "90 días", price: 39000 });
+      renderVariants();
+    });
+
+    // Gestión de WhatsApp
+    function renderWhatsappManagers() {
+      const selectorList = document.getElementById("waSelectorList");
+      const managerList = document.getElementById("waManagerList");
+      selectorList.innerHTML = "";
+      managerList.innerHTML = "";
+
+      const activeSelected =
+        state.whatsappNumbers.find((w) => w.id === state.selectedWaId && w.active) ||
+        state.whatsappNumbers.find((w) => w.active);
+
+      document.getElementById("activeWaDisplay").textContent = activeSelected
+        ? `${activeSelected.phone}`
+        : "Ninguno activo";
+
+      state.whatsappNumbers.forEach((wa) => {
+        const isSelected = activeSelected && activeSelected.id === wa.id;
+        const buildRow = () => {
+          const item = document.createElement("div");
+          item.className = "wa-number-row";
+          item.innerHTML = `
+            <div style="font-size:0.82rem; font-weight:700; color:${wa.active ? "#f8fafc" : "#64748b"};">
+              ${wa.phone} <span style="font-weight:500; color:#94a3b8;">· ${wa.label}</span>
+            </div>
+            <button type="button" class="chip-active-wa ${wa.active ? "selected" : ""}">
+              ${wa.active ? "Activado" : "Activar"}
+            </button>
+            <button type="button" class="btn" style="padding:6px 10px; font-size:0.74rem; border-color:${isSelected ? "#a855f7" : ""};">
+              ${isSelected ? "★ Elegido" : "Usar"}
+            </button>
+          `;
+          item.querySelector(".chip-active-wa").addEventListener("click", () => {
+            wa.active = !wa.active;
+            if (!wa.active && state.selectedWaId === wa.id) {
+              const next = state.whatsappNumbers.find((x) => x.active);
+              state.selectedWaId = next ? next.id : null;
+            }
+            renderWhatsappManagers();
+            showToast(wa.active ? `Número ${wa.phone} activado` : `Número ${wa.phone} desactivado`);
+          });
+          item.querySelectorAll("button")[1].addEventListener("click", () => {
+            wa.active = true;
+            state.selectedWaId = wa.id;
+            state.flags.whatsapp = true;
+            syncFlagsUI();
+            renderWhatsappManagers();
+            showToast(`Pedido asignado a ${wa.phone}`);
+          });
+          return item;
+        };
+        selectorList.appendChild(buildRow());
+        managerList.appendChild(buildRow());
+      });
+    }
+
+    document.getElementById("btnAddWa").addEventListener("click", () => {
+      const input = document.getElementById("newWaInput");
+      const phone = input.value.trim();
+      if (!phone) return;
+      const newId = Date.now();
+      state.whatsappNumbers.push({ id: newId, phone, label: "Línea adicional", active: true });
+      state.selectedWaId = newId;
+      input.value = "";
+      renderWhatsappManagers();
+      showToast("WhatsApp agregado y activado");
+    });
+
+    function renderPresets() {
+      const container = document.getElementById("logosPresetList");
+      container.innerHTML = "";
+      state.presets.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn";
+        btn.style.justifyContent = "flex-start";
+        btn.textContent = `🎨 Logo ${p}`;
+        btn.addEventListener("click", () => {
+          state.logoDataUrl = "";
+          state.logoPresetText = p.slice(0, 2).toUpperCase();
+          state.flags.logo = true;
+          syncFlagsUI();
+          showToast(`Logo de ${p} activado`);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderAdminProductsList() {
+      const list = document.getElementById("adminProductsList");
+      list.innerHTML = "";
+      document.getElementById("adminProdCount").textContent = state.products.length;
+
+      state.products.forEach((prod) => {
+        const row = document.createElement("div");
+        row.className = "admin-prod-row";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:800; font-size:0.9rem;">${prod.name}</div>
+            <div style="font-size:0.78rem; color:#fbbf24; font-weight:700;">$ ${formatThousands(prod.price)} COP</div>
+            <div style="font-size:0.72rem; color:#94a3b8;">${prod.inCatalog ? "Visible en catálogo" : "Oculto"}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-vis" style="padding:6px 10px; font-size:0.75rem;">
+              ${prod.inCatalog ? "Ocultar" : "Mostrar"}
+            </button>
+            <button type="button" class="btn-icon-danger btn-del" style="width:32px; height:32px;">✕</button>
+          </div>
+        `;
+        row.querySelector(".btn-vis").addEventListener("click", () => {
+          prod.inCatalog = !prod.inCatalog;
+          renderAdminProductsList();
+          renderClientCatalog();
+          showToast(prod.inCatalog ? "Visible en catálogo" : "Oculto del catálogo");
+        });
+        row.querySelector(".btn-del").addEventListener("click", () => {
+          state.products = state.products.filter((p) => p.id !== prod.id);
+          renderAdminProductsList();
+          renderClientCatalog();
+          showToast("Producto eliminado");
+        });
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("productForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("prodName").value.trim();
+      if (!name) {
+        showToast("Escribe el nombre del producto");
+        return;
+      }
+      const activeWa =
+        state.whatsappNumbers.find((w) => w.id === state.selectedWaId && w.active) ||
+        state.whatsappNumbers.find((w) => w.active);
+
+      const newProd = {
+        id: Date.now(),
+        name,
+        category: document.getElementById("prodCategory").value,
+        price: parseThousands(document.getElementById("prodPrice").value),
+        badge: document.getElementById("prodBadge").value.trim(),
+        includes: document
+          .getElementById("prodIncludes")
+          .value.split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        inCatalog: state.flags.catalog,
+        whatsappEnabled: state.flags.whatsapp,
+        logoEnabled: state.flags.logo,
+        logoText: state.logoPresetText || name.slice(0, 2).toUpperCase(),
+        logoUrl: state.logoDataUrl,
+        waPhone: activeWa ? activeWa.phone : "",
+        selectedVariantIdx: 0,
+        variants: state.variants.map((v) => ({ label: v.label, price: v.price }))
+      };
+
+      state.products.unshift(newProd);
+      renderAdminProductsList();
+      renderClientCatalog();
+      showToast(`"${name}" guardado`);
+    });
+
+    document.getElementById("btnResetForm").addEventListener("click", () => {
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodPrice").value = "";
+      document.getElementById("prodBadge").value = "";
+      document.getElementById("prodIncludes").value = "";
+      state.logoDataUrl = "";
+      showToast("Formulario limpiado");
+    });
+
+    function renderAccounts() {
+      const list = document.getElementById("accountsList");
+      list.innerHTML = "";
+      document.getElementById("accountsCount").textContent = state.accounts.length;
+      state.accounts.forEach((acc) => {
+        const row = document.createElement("div");
+        row.className = "admin-prod-row";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700; font-size:0.88rem;">${acc.platform}</div>
+            <div style="font-size:0.8rem; color:#34d399; font-weight:700;">$ ${formatThousands(acc.cost)} COP</div>
+          </div>
+          <button type="button" class="btn-icon-danger" style="width:32px; height:32px;">✕</button>
+        `;
+        row.querySelector(".btn-icon-danger").addEventListener("click", () => {
+          state.accounts = state.accounts.filter((a) => a.id !== acc.id);
+          renderAccounts();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("accountForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const platform = document.getElementById("accPlatform").value.trim();
+      const cost = parseThousands(document.getElementById("accCost").value);
+      if (!platform) return;
+      state.accounts.push({ id: Date.now(), platform, cost });
+      document.getElementById("accPlatform").value = "";
+      document.getElementById("accCost").value = "";
+      renderAccounts();
+      showToast("Cuenta agregada");
+    });
+
+    attachThousandsListeners(document);
+    renderVariants();
+    renderWhatsappManagers();
+    renderPresets();
+    renderAdminProductsList();
+    renderClientCatalog();
+    renderAccounts();
+    syncFlagsUI();
+  </script>
+</body>
+</html>
